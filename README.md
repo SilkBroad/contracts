@@ -11,7 +11,7 @@ beyond that.
 | Path | What it is | Status |
 | --- | --- | --- |
 | `src/MockUSDC.sol` | Valueless EIP-3009 test token ("SilkBroad Test Dollar") for local chains and testnets | Deployed on Base Sepolia, see [docs/DEPLOYMENTS.md](docs/DEPLOYMENTS.md) |
-| `build/MockUSDC.bin` | Its creation bytecode (solc 0.8.28, optimizer on). The node's testnet tools deploy this file | CI checks it matches the source. Has `transfer` since 2026-12-16; the deployed token predates it |
+| `build/MockUSDC.bin` | Its creation bytecode (solc 0.8.28, optimizer on). The node's testnet tools deploy this file | CI checks it matches the source. Has `transfer` since 2026-12-16 and `approve`/`transferFrom` since 2026-12-25; earlier deployed tokens predate them |
 | `src/ReviewEscrow.sol`, `build/ReviewEscrow.bin` | Optional pay-only-if-review-passes escrow ([silkbroad#48](https://github.com/SilkBroad/silkbroad/issues/48)): the buyer pays in with one EIP-3009 authorization whose nonce is the hash of the terms; the reviewer's signed verdict pays the seller or refunds the buyer; after the deadline anyone can refund. No owner, no fees | Tested on a local EVM (`npm test`) and live on Base Sepolia (`scripts/live-run.mjs`, see [docs/DEPLOYMENTS.md](docs/DEPLOYMENTS.md)). Testnet only, not audited |
 | `test/SilkBroadSettlement.t.sol` | Foundry fixture replaying a SilkBroad receipt against the upstream x402 batch-settlement contract | Research only, runs inside the x402 repo, see [docs/SETTLEMENT-REPLAY.md](docs/SETTLEMENT-REPLAY.md) |
 | `docs/` | Settlement research notes carried over from the main repo | Historical |

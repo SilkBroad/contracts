@@ -6,6 +6,7 @@ Only testnet deployments exist. Nothing here holds or moves real money.
 | --- | --- | --- | --- |
 | MockUSDC ("SilkBroad Test Dollar", 6 decimals) | Base Sepolia (84532) | `0x4ed1ff679e295d36af42a40087878bce203062ac` | Valueless test token. Deployed from `build/MockUSDC.bin` on 2026-12-10; used by every live test payment so far. |
 | MockUSDC (with `transfer`) | Base Sepolia (84532) | `0x7c2c473fe8587491e8c1acb74c30bb9ed022e620` | Valueless test token for escrow runs. Built at `c5bf666`, deployed 2026-12-16 by `scripts/live-run.mjs`. |
+| MockUSDC (with `approve`/`transferFrom`) | Base Sepolia (84532) | `0xb609e99255dfebefcc68ef19c065c027d5cc9183` | Valueless test token for contracts that pull tokens, such as 0xSplits. Deployed 2026-12-25 in `0xbf96754222e3ede45a7beb480ba34ffec99e3baea0078f446f98e4455cdd0fda`. |
 | ReviewEscrow | Base Sepolia (84532) | `0xda51d1d69e7b6d53ec3d93889e0d71a05c95fc43` | Built at `c5bf666`, deployed 2026-12-16. Not audited. |
 
 ## ReviewEscrow live run (2026-12-16, Base Sepolia)
